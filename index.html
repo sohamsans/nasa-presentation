@@ -1,0 +1,667 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Know Your Organization: NASA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #0c111f; /* Deep space blue */
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #60a5fa; /* blue-400 */
+            transition: width .3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .hero-bg {
+             /*  */
+             background: linear-gradient(rgba(12, 17, 31, 0.8), rgba(12, 17, 31, 0.9)), url('https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?q=80&w=1974&auto=format&fit=crop');
+             background-size: cover;
+             background-position: center;
+             position: relative;
+        }
+        #starfield {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .section-bg {
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .bg-earth {
+            /* [Image of Earth from space] */
+            background-image: linear-gradient(rgba(17, 24, 39, 0.9), rgba(17, 24, 39, 0.95)), url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=2070&auto=format&fit=crop');
+        }
+        .bg-galaxy {
+            /*  */
+            background-image: linear-gradient(rgba(12, 17, 31, 0.9), rgba(12, 17, 31, 0.95)), url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=2071&auto=format&fit=crop');
+        }
+        .glassmorphism-card {
+            background: rgba(31, 41, 55, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glassmorphism-card:hover:not(.quiz-container) {
+            background: rgba(31, 41, 55, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
+        }
+        .glow-button {
+             box-shadow: 0 0 5px #60a5fa, 0 0 10px #60a5fa;
+        }
+        /* Quiz Styles */
+        .quiz-option {
+            background-color: rgba(31, 41, 55, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .quiz-option:hover {
+            background-color: rgba(55, 65, 81, 0.7);
+        }
+        .quiz-option.correct {
+            background-color: #16a34a; /* green-600 */
+            border-color: #16a34a;
+        }
+        .quiz-option.incorrect {
+            background-color: #dc2626; /* red-600 */
+            border-color: #dc2626;
+        }
+        .quiz-option:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-gray-900/50 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <a href="#introduction">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg" alt="Official NASA Logo" class="h-14 w-auto">
+                </a>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#introduction" class="nav-link text-gray-300 hover:text-blue-400 font-medium">Introduction</a>
+                    <a href="#overview" class="nav-link text-gray-300 hover:text-blue-400 font-medium">Overview</a>
+                    <a href="#services" class="nav-link text-gray-300 hover:text-blue-400 font-medium">Missions</a>
+                    <a href="#operations" class="nav-link text-gray-300 hover:text-blue-400 font-medium">Operations</a>
+                    <a href="#engagement" class="nav-link text-gray-300 hover:text-blue-400 font-medium">Engagement</a>
+                    <a href="#careers" class="nav-link text-gray-300 hover:text-blue-400 font-medium">Careers</a>
+                </nav>
+                 <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                    <i data-lucide="menu" class="h-6 w-6 text-white"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 space-y-2 bg-gray-900/80 backdrop-blur-sm">
+            <a href="#introduction" class="block nav-link text-gray-300 hover:text-blue-400 font-medium">Introduction</a>
+            <a href="#overview" class="block nav-link text-gray-300 hover:text-blue-400 font-medium">Overview</a>
+            <a href="#services" class="block nav-link text-gray-300 hover:text-blue-400 font-medium">Missions</a>
+            <a href="#operations" class="block nav-link text-gray-300 hover:text-blue-400 font-medium">Operations</a>
+            <a href="#engagement" class="block nav-link text-gray-300 hover:text-blue-400 font-medium">Engagement</a>
+            <a href="#careers" class="block nav-link text-gray-300 hover:text-blue-400 font-medium">Careers</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Introduction -->
+        <section id="introduction" class="min-h-screen flex items-center justify-center hero-bg">
+            <canvas id="starfield"></canvas>
+            <div class="text-center px-4 hero-content">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-4 scroll-reveal">
+                    Explore <span class="text-blue-400">NASA</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8 scroll-reveal" style="transition-delay: 200ms;">
+                    An interactive journey into the missions, innovations, and career opportunities at the forefront of space exploration.
+                </p>
+                <a href="#overview" class="inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105 scroll-reveal glow-button" style="transition-delay: 400ms;">
+                    Begin The Mission
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 2: Company Overview -->
+        <section id="overview" class="py-20 md:py-28 bg-gray-900">
+            <div class="container mx-auto px-6 text-center">
+                <div class="scroll-reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">An Overview of the Agency</h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto mb-12">For students aspiring to join, understanding NASA's foundation is key. For over 60 years, the agency has built a legacy on exploration, innovation, and a collaborative vision for the future.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="glassmorphism-card p-8 rounded-xl scroll-reveal">
+                        <div class="text-blue-400 mb-4"><i data-lucide="rocket" class="h-12 w-12 mx-auto"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Our Mission</h3>
+                        <p class="text-gray-400">To explore the unknown, innovate for the benefit of humanity, and inspire the world. This translates into tangible goals: sending astronauts to the Moon and Mars, developing sustainable aviation, and using space-based science to improve life on Earth.</p>
+                    </div>
+                    <div class="glassmorphism-card p-8 rounded-xl scroll-reveal" style="transition-delay: 150ms;">
+                        <div class="text-blue-400 mb-4"><i data-lucide="landmark" class="h-12 w-12 mx-auto"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Our History</h3>
+                        <p class="text-gray-400">A legacy of achieving the impossible. From the first steps on the Moon with Apollo, to deploying the Hubble and James Webb telescopes that peer into the dawn of time, and landing rovers like Perseverance on Mars to search for signs of ancient life.</p>
+                    </div>
+                    <div class="glassmorphism-card p-8 rounded-xl scroll-reveal" style="transition-delay: 300ms;">
+                        <div class="text-blue-400 mb-4"><i data-lucide="gem" class="h-12 w-12 mx-auto"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Core Values</h3>
+                        <p class="text-gray-400">The work culture is built on Safety, Integrity, Teamwork, Excellence, and Inclusion. For students, this means an environment that values diverse perspectives and encourages collaborative problem-solving on some of humanity's greatest challenges.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Missions & Services -->
+        <section id="services" class="py-20 md:py-28 section-bg bg-earth">
+            <div class="container mx-auto px-6 text-center">
+                <div class="scroll-reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">What We Do: Missions & Services</h2>
+                    <p class="text-gray-300 max-w-2xl mx-auto mb-12">As a potential team member, your work would contribute to these critical areas. NASA's portfolio covers everything from deep space exploration to understanding our own planet.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="glassmorphism-card p-8 rounded-xl scroll-reveal">
+                        <div class="text-blue-400 mb-4"><i data-lucide="satellite" class="h-12 w-12 mx-auto"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Space Exploration</h3>
+                        <p class="text-gray-400">The Artemis program is returning humanity to the Moon, establishing a sustainable presence as a stepping stone for future crewed missions to Mars.</p>
+                    </div>
+                    <div class="glassmorphism-card p-8 rounded-xl scroll-reveal" style="transition-delay: 150ms;">
+                        <div class="text-blue-400 mb-4"><i data-lucide="globe-2" class="h-12 w-12 mx-auto"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Earth Science</h3>
+                        <p class="text-gray-400">A fleet of satellites continuously monitors our planet's climate, oceans, and land, providing crucial data for understanding climate change and managing resources.</p>
+                    </div>
+                    <div class="glassmorphism-card p-8 rounded-xl scroll-reveal" style="transition-delay: 300ms;">
+                        <div class="text-blue-400 mb-4"><i data-lucide="plane-takeoff" class="h-12 w-12 mx-auto"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Aeronautics Research</h3>
+                        <p class="text-gray-400">Pioneering electric propulsion, supersonic flight with the X-59 QueSST, and advanced air traffic management to make flight safer and more sustainable.</p>
+                    </div>
+                     <div class="glassmorphism-card p-8 rounded-xl scroll-reveal" style="transition-delay: 450ms;">
+                        <div class="text-blue-400 mb-4"><i data-lucide="cpu" class="h-12 w-12 mx-auto"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Technology Development</h3>
+                        <p class="text-gray-400">Innovating in areas like robotics, advanced materials, and AI to support all NASA missions, leading to spinoff technologies that benefit everyone.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Company Size and Operation -->
+        <section id="operations" class="py-20 md:py-28 bg-gray-900">
+             <div class="container mx-auto px-6 text-center">
+                <div class="scroll-reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Size & Operations: Where You Fit In</h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto mb-12">NASA's strength lies in its diverse, nationwide team. Understanding the scale and function of its centers can help you find your ideal place within the agency.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center scroll-reveal">
+                    <div class="glassmorphism-card p-8 rounded-xl">
+                        <h3 class="text-5xl font-bold text-blue-400">18,000+</h3>
+                        <p class="text-gray-300 mt-2">Civil Servant Employees</p>
+                    </div>
+                     <div class="glassmorphism-card p-8 rounded-xl">
+                        <h3 class="text-5xl font-bold text-blue-400">$25B+</h3>
+                        <p class="text-gray-300 mt-2">Annual Budget (FY23)</p>
+                    </div>
+                     <div class="glassmorphism-card p-8 rounded-xl">
+                        <h3 class="text-5xl font-bold text-blue-400">20</h3>
+                        <p class="text-gray-300 mt-2">Centers & Facilities</p>
+                    </div>
+                </div>
+                <div class="mt-16 scroll-reveal text-left max-w-4xl mx-auto">
+                    <h3 class="text-2xl font-bold text-white mb-6 text-center">Key NASA Centers & Specializations</h3>
+                    <ul class="space-y-4">
+                        <li class="bg-gray-800/50 p-4 rounded-lg"><strong class="text-blue-400">Johnson Space Center (TX):</strong> The heart of human spaceflight. Home to mission control, astronaut training, and crewed spacecraft development.</li>
+                        <li class="bg-gray-800/50 p-4 rounded-lg"><strong class="text-blue-400">Kennedy Space Center (FL):</strong> America's primary spaceport for launching rockets, processing payloads, and preparing missions for flight.</li>
+                        <li class="bg-gray-800/50 p-4 rounded-lg"><strong class="text-blue-400">Jet Propulsion Laboratory (CA):</strong> The leading center for robotic exploration of the solar system, managing missions like the Mars rovers.</li>
+                        <li class="bg-gray-800/50 p-4 rounded-lg"><strong class="text-blue-400">Goddard Space Flight Center (MD):</strong> Focuses on Earth science, astrophysics, and operating the Hubble and James Webb Space Telescopes.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Audience Engagement -->
+        <section id="engagement" class="py-20 md:py-28 section-bg bg-galaxy">
+            <div class="container mx-auto px-6 text-center">
+                 <div class="scroll-reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Test Your Cosmic Knowledge</h2>
+                    <p class="text-gray-300 max-w-2xl mx-auto mb-12">Let's see how much you know about NASA's incredible history and missions. Take our short quiz!</p>
+                </div>
+                <div id="quiz-container" class="quiz-container glassmorphism-card max-w-2xl mx-auto p-8 rounded-xl text-left scroll-reveal">
+                    <h3 id="question" class="text-2xl font-bold text-white mb-6">Question text goes here...</h3>
+                    <div id="answer-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Answer buttons will be generated here -->
+                    </div>
+                    <div class="mt-8 flex justify-end">
+                        <button id="next-btn" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105 glow-button hidden">Next</button>
+                    </div>
+                     <div id="results" class="hidden text-center">
+                        <h3 class="text-3xl font-bold text-white mb-4">Quiz Complete!</h3>
+                        <p id="score-text" class="text-xl text-gray-300 mb-6">You scored 0 out of 0.</p>
+                        <button id="restart-btn" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105">Try Again</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Job Roles & Placement Process -->
+        <section id="careers" class="py-20 md:py-28 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 scroll-reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Launch Your Career at NASA</h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Here’s a practical guide to the exciting pathways for students and graduates to join the NASA team.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <!-- Accordion Item 1 -->
+                    <div class="accordion-item glassmorphism-card rounded-lg mb-4 scroll-reveal">
+                        <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                            <span class="text-xl font-semibold text-white">Student & Graduate Opportunities</span>
+                            <i data-lucide="chevron-down" class="accordion-icon h-6 w-6 text-blue-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-max-height duration-500 ease-in-out">
+                            <div class="p-6 pt-0 text-gray-400">
+                                <p class="mb-4">NASA offers several programs designed to bring new talent into the agency, providing meaningful work and significant growth potential.</p>
+                                <ul class="grid sm:grid-cols-2 gap-4">
+                                    <li class="bg-gray-800/50 p-4 rounded-md"><strong class="text-blue-400">Pathways Intern Program:</strong> Paid internships for students from high school to graduate level, often leading to full-time offers.</li>
+                                    <li class="bg-gray-800/50 p-4 rounded-md"><strong class="text-blue-400">Entry-Level Engineering:</strong> Roles in Aerospace, Mechanical, Electrical, Computer, and Software Engineering.</li>
+                                    <li class="bg-gray-800/50 p-4 rounded-md"><strong class="text-blue-400">Research & Scientist Roles:</strong> Positions for those pursuing degrees in Physics, Astronomy, Geology, and other physical sciences.</li>
+                                    <li class="bg-gray-800/50 p-4 rounded-md"><strong class="text-blue-400">Mission Support Careers:</strong> Critical roles in finance, procurement, human resources, and public communications.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Accordion Item 2 -->
+                    <div class="accordion-item glassmorphism-card rounded-lg mb-4 scroll-reveal" style="transition-delay: 150ms;">
+                        <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                            <span class="text-xl font-semibold text-white">The Placement Process: A Roadmap</span>
+                             <i data-lucide="chevron-down" class="accordion-icon h-6 w-6 text-blue-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-max-height duration-500 ease-in-out">
+                            <div class="p-6 pt-0 text-gray-400">
+                                <ol class="relative border-l border-gray-700 ml-4">                  
+                                    <li class="mb-10 ml-6">            
+                                        <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-900 rounded-full -left-4 ring-4 ring-gray-800">
+                                           <i data-lucide="file-text" class="h-4 w-4 text-blue-300"></i>
+                                        </span>
+                                        <h3 class="mb-1 text-lg font-semibold text-white">Stage 1: Application on USAJOBS</h3>
+                                        <p class="text-sm text-gray-500">All federal jobs, including NASA's, are posted here. Tip: Create a detailed profile and tailor your resume with keywords from the job description.</p>
+                                    </li>
+                                     <li class="mb-10 ml-6">            
+                                        <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-900 rounded-full -left-4 ring-4 ring-gray-800">
+                                           <i data-lucide="clipboard-check" class="h-4 w-4 text-blue-300"></i>
+                                        </span>
+                                        <h3 class="mb-1 text-lg font-semibold text-white">Stage 2: Qualification Review</h3>
+                                        <p class="text-sm text-gray-500">HR specialists perform an initial screening to ensure you meet the minimum qualifications (e.g., GPA, degree, citizenship).</p>
+                                    </li>
+                                     <li class="mb-10 ml-6">            
+                                        <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-900 rounded-full -left-4 ring-4 ring-gray-800">
+                                           <i data-lucide="users-2" class="h-4 w-4 text-blue-300"></i>
+                                        </span>
+                                        <h3 class="mb-1 text-lg font-semibold text-white">Stage 3: Manager Review & Interviews</h3>
+                                        <p class="text-sm text-gray-500">Hiring managers review qualified applications. Interviews are typically conducted by a panel and include technical and behavioral (STAR method) questions.</p>
+                                    </li>
+                                     <li class="ml-6">            
+                                        <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-900 rounded-full -left-4 ring-4 ring-gray-800">
+                                           <i data-lucide="award" class="h-4 w-4 text-blue-300"></i>
+                                        </span>
+                                        <h3 class="mb-1 text-lg font-semibold text-white">Stage 4: Tentative & Final Offer</h3>
+                                        <p class="text-sm text-gray-500">A tentative offer is extended, pending security and background checks. Once cleared, you receive the final, official offer to join the team.</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Accordion Item 3 -->
+                    <div class="accordion-item glassmorphism-card rounded-lg mb-4 scroll-reveal" style="transition-delay: 300ms;">
+                        <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                            <span class="text-xl font-semibold text-white">Career Pathways & Growth</span>
+                             <i data-lucide="chevron-down" class="accordion-icon h-6 w-6 text-blue-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-max-height duration-500 ease-in-out">
+                             <div class="p-6 pt-0 text-gray-400">
+                                <h4 class="text-lg font-semibold text-white mb-2">The General Schedule (GS) Scale</h4>
+                                <p class="mb-4">NASA careers follow the federal GS pay scale, from GS-1 to GS-15. Recent graduates typically start between GS-7 and GS-11, depending on their academic qualifications (Bachelor's, Master's, Ph.D.). Promotions are performance-based, allowing for steady advancement.</p>
+                                
+                                <h4 class="text-lg font-semibold text-white mt-6 mb-2">A Look into the Future: 5-10 Years</h4>
+                                <p class="mb-4">With consistent performance and a proactive approach to learning, a new hire can see significant growth:</p>
+                                <ul class="space-y-3">
+                                    <li class="bg-gray-800/50 p-4 rounded-md"><strong>After 5 Years:</strong> You could be a Senior Engineer or Scientist (GS-13/14), leading a small team, managing a component of a larger project, or recognized as a subject matter expert in a specific area.</li>
+                                    <li class="bg-gray-800/50 p-4 rounded-md"><strong>After 10+ Years:</strong> Pathways can lead to roles like Project Manager, Branch Chief, or a Senior Technical Specialist (GS-15), where you guide major projects, mentor teams, and shape the strategic direction of research.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Accordion Item 4 -->
+                    <div class="accordion-item glassmorphism-card rounded-lg scroll-reveal" style="transition-delay: 450ms;">
+                        <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                            <span class="text-xl font-semibold text-white">Eligibility & International Pathways</span>
+                             <i data-lucide="chevron-down" class="accordion-icon h-6 w-6 text-blue-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-max-height duration-500 ease-in-out">
+                             <div class="p-6 pt-0 text-gray-400">
+                                <h4 class="text-lg font-semibold text-white mb-2">Who Can Apply?</h4>
+                                <p class="mb-4"><strong class="text-blue-400">U.S. Citizenship is Required for Direct Hires:</strong> As a U.S. government agency, direct employment as a NASA civil servant is generally restricted to United States citizens. This is due to federal regulations and security requirements.</p>
+                                
+                                <h4 class="text-lg font-semibold text-white mt-6 mb-2">Alternative Methods for Non-U.S. Citizens</h4>
+                                <p class="mb-4">While direct hire is limited, there are several significant pathways for foreign nationals to contribute to NASA's mission:</p>
+                                <ul class="space-y-3">
+                                    <li class="bg-gray-800/50 p-4 rounded-md"><strong>Work Through a Contractor:</strong> Many scientists, engineers, and technicians on NASA projects are employees of private contractors (e.g., Boeing, SpaceX, Northrop Grumman). These companies often hire non-U.S. citizens.</li>
+                                    <li class="bg-gray-800/50 p-4 rounded-md"><strong>International Partnerships:</strong> Collaborate through your country's space agency (e.g., ESA, JAXA, CSA, ISRO). NASA has numerous agreements for international cooperation.</li>
+                                     <li class="bg-gray-800/50 p-4 rounded-md"><strong>Academic and Research Opportunities:</strong> Many universities have grants and partnerships with NASA. Foreign students and researchers at these institutions can often participate in NASA-funded projects.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/50 py-12">
+        <div class="container mx-auto px-6 text-center text-gray-400">
+            <h2 class="text-3xl font-bold text-white mb-4">Conclusion: Your Future with NASA</h2>
+            <p class="max-w-2xl mx-auto mb-6">NASA offers more than just a job; it's a chance to contribute to a mission that is larger than life. The journey requires dedication, but for those passionate about exploration and innovation, the destination is worth it. We encourage you to explore the opportunities and consider becoming part of the next chapter of discovery.</p>
+            <p class="text-2xl font-bold text-white mb-2">Thank You!</p>
+            <p>Any Questions?</p>
+            <p class="mt-8 text-sm">&copy; 2024 Your Name/Group. This is a student project for educational purposes.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                lucide.createIcons();
+            } catch (e) {
+                console.error("Lucide icons could not be loaded.", e);
+            }
+
+            // --- Starfield Animation ---
+            const canvas = document.getElementById('starfield');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            let stars = [];
+            for (let i = 0; i < 200; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.5,
+                    vx: Math.floor(Math.random() * 50) - 25,
+                    vy: Math.floor(Math.random() * 50) - 25
+                });
+            }
+
+            function drawStars() {
+                if(!ctx) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.globalCompositeOperation = "lighter";
+                for (let i = 0, x = stars.length; i < x; i++) {
+                    let s = stars[i];
+                    ctx.fillStyle = "#ffffff";
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.radius, 0, 2 * Math.PI);
+                    ctx.fill();
+                }
+            }
+            
+            function updateStars() {
+                for (let i = 0, x = stars.length; i < x; i++) {
+                    let s = stars[i];
+                    s.x += s.vx / 500;
+                    s.y += s.vy / 500;
+                    if (s.x < 0 || s.x > canvas.width) s.x = Math.random() * canvas.width;
+                    if (s.y < 0 || s.y > canvas.height) s.y = Math.random() * canvas.height;
+                }
+            }
+
+            function tick() {
+                drawStars();
+                updateStars();
+                requestAnimationFrame(tick);
+            }
+            
+            if (canvas) {
+                tick();
+            }
+            
+            window.addEventListener('resize', () => {
+                 if (canvas) {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                 }
+            });
+
+
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // --- Header Shadow on Scroll ---
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('shadow-lg', 'shadow-blue-500/10');
+                } else {
+                    header.classList.remove('shadow-lg', 'shadow-blue-500/10');
+                }
+            });
+
+            // --- Scroll Reveal Animation ---
+            const revealElements = document.querySelectorAll('.scroll-reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            revealElements.forEach(el => observer.observe(el));
+
+            // --- Accordion Functionality ---
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const currentItem = header.parentElement;
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('.accordion-icon');
+                    const isOpening = !content.style.maxHeight;
+
+                    currentItem.parentElement.querySelectorAll('.accordion-item').forEach(item => {
+                        if (item !== currentItem) {
+                           item.querySelector('.accordion-content').style.maxHeight = null;
+                           item.querySelector('.accordion-icon').classList.remove('rotate-180');
+                        }
+                    });
+
+                    if (isOpening) {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.classList.add('rotate-180');
+                    } else {
+                         content.style.maxHeight = null;
+                         icon.classList.remove('rotate-180');
+                    }
+                });
+            });
+
+            // --- Smooth Scrolling for Nav Links ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                         mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            // --- Quiz Logic ---
+            const quizData = [
+                {
+                    question: "Which NASA mission is currently searching for signs of ancient life on Mars?",
+                    answers: [
+                        { text: "Juno", correct: false },
+                        { text: "Perseverance", correct: true },
+                        { text: "Voyager 1", correct: false },
+                        { text: "Artemis", correct: false }
+                    ]
+                },
+                {
+                    question: "What is the name of the powerful space telescope launched in 2021, successor to Hubble?",
+                    answers: [
+                        { text: "Kepler", correct: false },
+                        { text: "Spitzer", correct: false },
+                        { text: "James Webb", correct: true },
+                        { text: "Chandra", correct: false }
+                    ]
+                },
+                {
+                    question: "Which NASA program landed the first humans on the Moon?",
+                    answers: [
+                        { text: "Mercury", correct: false },
+                        { text: "Gemini", correct: false },
+                        { text: "Skylab", correct: false },
+                        { text: "Apollo", correct: true }
+                    ]
+                },
+                {
+                    question: "Which of these is a real NASA 'spinoff' technology?",
+                     answers: [
+                        { text: "Memory Foam", correct: true },
+                        { text: "The Internet", correct: false },
+                        { text: "Teflon", correct: false },
+                        { text: "Microwave Ovens", correct: false }
+                    ]
+                }
+            ];
+
+            const questionElement = document.getElementById('question');
+            const answerButtonsElement = document.getElementById('answer-buttons');
+            const nextButton = document.getElementById('next-btn');
+            const resultsElement = document.getElementById('results');
+            const scoreTextElement = document.getElementById('score-text');
+            const restartButton = document.getElementById('restart-btn');
+
+            let currentQuestionIndex = 0;
+            let score = 0;
+
+            function startQuiz() {
+                currentQuestionIndex = 0;
+                score = 0;
+                nextButton.classList.add('hidden');
+                resultsElement.classList.add('hidden');
+                questionElement.classList.remove('hidden');
+                answerButtonsElement.classList.remove('hidden');
+                showQuestion();
+            }
+
+            function showQuestion() {
+                resetState();
+                let currentQuestion = quizData[currentQuestionIndex];
+                let questionNo = currentQuestionIndex + 1;
+                questionElement.innerHTML = questionNo + ". " + currentQuestion.question;
+
+                currentQuestion.answers.forEach(answer => {
+                    const button = document.createElement('button');
+                    button.innerHTML = answer.text;
+                    button.classList.add('quiz-option', 'w-full', 'p-4', 'rounded-lg', 'text-white', 'font-semibold', 'transition-colors', 'duration-200');
+                    answerButtonsElement.appendChild(button);
+                    if (answer.correct) {
+                        button.dataset.correct = answer.correct;
+                    }
+                    button.addEventListener('click', selectAnswer);
+                });
+            }
+
+            function resetState() {
+                nextButton.classList.add('hidden');
+                while (answerButtonsElement.firstChild) {
+                    answerButtonsElement.removeChild(answerButtonsElement.firstChild);
+                }
+            }
+
+            function selectAnswer(e) {
+                const selectedBtn = e.target;
+                const isCorrect = selectedBtn.dataset.correct === "true";
+                if (isCorrect) {
+                    selectedBtn.classList.add('correct');
+                    score++;
+                } else {
+                    selectedBtn.classList.add('incorrect');
+                }
+                Array.from(answerButtonsElement.children).forEach(button => {
+                    if (button.dataset.correct === "true") {
+                        button.classList.add('correct');
+                    }
+                    button.disabled = true;
+                });
+                nextButton.classList.remove('hidden');
+            }
+            
+            function showScore() {
+                resetState();
+                questionElement.classList.add('hidden');
+                answerButtonsElement.classList.add('hidden');
+                resultsElement.classList.remove('hidden');
+                scoreTextElement.innerHTML = `You scored ${score} out of ${quizData.length}!`;
+            }
+
+            function handleNextButton() {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizData.length) {
+                    showQuestion();
+                } else {
+                    showScore();
+                }
+            }
+
+            nextButton.addEventListener('click', () => {
+                if (currentQuestionIndex < quizData.length) {
+                    handleNextButton();
+                } else {
+                    startQuiz();
+                }
+            });
+            
+            restartButton.addEventListener('click', startQuiz);
+            
+            startQuiz();
+
+        });
+    </script>
+
+</body>
+</html>
+
+
+
